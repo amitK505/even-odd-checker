@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVEN/ODD</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      color: #007bff;
+      background: url(/static/image1.jpg);
+      background-size: cover;
+    }
+    form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    input {
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px 0;
+      border: 2px solid #f19595;
+      width: 100%;
+      font-size: 1em;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    input[readonly] {
+      background-color: #e9ecef;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+    }
+    label {
+      font-weight: bold;
+      color: #555;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <form action="" method="post">
+    {% csrf_token %}
+    <h1>Even/Odd Checker</h1>
+    
+    <label for="num1">Enter a Number:</label>
+    <input type="text" name="num1" id="num1" value="{{a}}" placeholder="Enter the number" required>
+    
+    <button type="submit">Check</button>
+    
+    <label for="output">Result:</label>
+    <input type="text" id="output" name="output" value="{{so}}" readonly>
+  </form>
+</body>
+</html>
